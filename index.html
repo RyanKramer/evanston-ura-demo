@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Service Roster — Evanston Urban Renewal Agency | Interactive Prototype</title>
+  <meta name="description" content="Interactive bilingual prototype for the Evanston Urban Renewal Agency Community Service Roster — Uinta County participant intake, orientation, rotation assignment, hour verification, and completion certificates.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%231E4E79'/%3E%3Cpath d='M5 19.5H23M7 19.5V11.5L14 7L21 11.5V19.5' stroke='%23FFF' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skip">Skip to main content</a>
+
+  <!-- Prototype Notice Bar -->
+  <div class="proto-banner" role="region" aria-label="Prototype notice">
+    <div class="container proto-banner-inner">
+      <div class="proto-banner-text">
+        <span class="proto-pill" data-i18n="proto_badge">INTERACTIVE PROTOTYPE</span>
+        <span data-i18n="proto_desc">Built by DynamicDuo LLC for the Evanston Urban Renewal Agency (URA) RFP — Illustrative Uinta County sample data</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language selection">
+        <button type="button" id="btn-lang-en" class="lang-btn active" aria-pressed="true">English</button>
+        <button type="button" id="btn-lang-es" class="lang-btn" aria-pressed="false">Español</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="6" fill="#1E4E79"/>
+            <path d="M5 19.5H23M7 19.5V11.5L14 7L21 11.5V19.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11 19.5V14.5H17V19.5" stroke="#F4A261" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title" data-i18n="brand_title">Uinta County Community Service Roster</div>
+          <div class="brand-sub" data-i18n="brand_sub">Evanston Urban Renewal Agency &middot; 1200 Main Street, Evanston, WY</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="open-provider-modal" data-i18n="btn_submit_org">+ Submit / Update Provider</button>
+        <button type="button" class="btn btn-primary btn-sm" id="jump-register" data-i18n="btn_new_ref">Register Participant</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Summary Strip -->
+  <section class="hero-strip" aria-labelledby="hero-heading">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow" data-i18n="hero_eyebrow">UINTA COUNTY, WYOMING &middot; PILOT TARGET: APRIL 2027</div>
+        <h1 id="hero-heading" data-i18n="hero_title">One accountable portal for community service referrals, hours, and verified completion.</h1>
+        <p class="hero-lead" data-i18n="hero_lead">Connecting Uinta County courts, probation, caseworkers, and schools with approved Evanston &amp; Uinta County service providers through fair rotation, restriction screening, bilingual orientation, and instant completion verification.</p>
+      </div>
+      <div class="hero-stats" aria-label="Program overview metrics">
+        <div class="stat-card">
+          <div class="stat-num" id="stat-providers">8</div>
+          <div class="stat-label" data-i18n="stat_providers">Approved Host Sites</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-active">42</div>
+          <div class="stat-label" data-i18n="stat_active">Active Participants</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-hours">1,284</div>
+          <div class="stat-label" data-i18n="stat_hours">Verified Hours (YTD)</div>
+        </div>
+        <div class="stat-card stat-card-accent">
+          <div class="stat-num">EN / ES</div>
+          <div class="stat-label" data-i18n="stat_bilingual">Full Bilingual Portal</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Primary Role / Workflow Navigation Tabs -->
+  <nav class="workflow-nav" aria-label="Portal workflows">
+    <div class="container">
+      <div class="tab-list" role="tablist" aria-label="Community Service Roster Modules">
+        <button type="button" role="tab" id="tab-providers" aria-controls="panel-providers" aria-selected="true" class="tab-btn active" data-tab="providers">
+          <span class="tab-num">1</span>
+          <span data-i18n="tab_providers">Approved Providers &amp; Rotation</span>
+        </button>
+        <button type="button" role="tab" id="tab-intake" aria-controls="panel-intake" aria-selected="false" class="tab-btn" data-tab="intake">
+          <span class="tab-num">2</span>
+          <span data-i18n="tab_intake">Participant Intake &amp; Orientation</span>
+        </button>
+        <button type="button" role="tab" id="tab-supervisor" aria-controls="panel-supervisor" aria-selected="false" class="tab-btn" data-tab="supervisor">
+          <span class="tab-num">3</span>
+          <span data-i18n="tab_supervisor">Supervisor Hour Log</span>
+        </button>
+        <button type="button" role="tab" id="tab-authority" aria-controls="panel-authority" aria-selected="false" class="tab-btn" data-tab="authority">
+          <span class="tab-num">4</span>
+          <span data-i18n="tab_authority">Referring Authorities &amp; Alerts</span>
+        </button>
+        <button type="button" role="tab" id="tab-verify" aria-controls="panel-verify" aria-selected="false" class="tab-btn" data-tab="verify">
+          <span class="tab-num">5</span>
+          <span data-i18n="tab_verify">Verify Certificate</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main id="main-content" class="container main-workspace">
+    <div id="live-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- PANEL 1: APPROVED PROVIDERS & ROTATION ROSTER -->
+    <section id="panel-providers" role="tabpanel" aria-labelledby="tab-providers" class="tab-panel active">
+      <div class="panel-header">
+        <div>
+          <h2 data-i18n="p1_title">Approved Community Service Providers &amp; Rotation Queue</h2>
+          <p class="panel-desc" data-i18n="p1_desc">Search approved Uinta County host organizations, filter by participant restriction accommodations, and see the live round-robin rotation order.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="print-roster-btn" data-i18n="btn_print_roster">Print Roster</button>
+      </div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="toolbar-card">
+        <div class="search-row">
+          <div class="search-wrap">
+            <label for="provider-search" class="sr-only" data-i18n="search_label">Search providers by name, address, or task</label>
+            <input type="search" id="provider-search" class="input-field" placeholder="Search Evanston &amp; Uinta County providers, tasks, or streets..." autocomplete="off">
+          </div>
+          <div class="restriction-select-wrap">
+            <label for="restriction-filter" class="sr-only" data-i18n="filter_restr_label">Filter by accommodation</label>
+            <select id="restriction-filter" class="select-field">
+              <option value="all" data-i18n="restr_all">All Restriction Profiles</option>
+              <option value="youth_safe" data-i18n="restr_youth">Accepts Youth / Under 18</option>
+              <option value="no_minors_ok" data-i18n="restr_nominors">No Minor Contact (Adult-Only Site)</option>
+              <option value="ada" data-i18n="restr_ada">ADA / Light-Duty Accessible</option>
+              <option value="downtown_walk" data-i18n="restr_walk">Walking Distance to Downtown</option>
+              <option value="weekend" data-i18n="restr_weekend">Weekend Shifts Available</option>
+            </select>
+          </div>
+        </div>
+        <div class="category-pills" role="group" aria-label="Filter providers by service category" id="category-pills">
+          <button type="button" class="pill active" data-cat="all" aria-pressed="true" data-i18n="cat_all">All Categories</button>
+          <button type="button" class="pill" data-cat="civic" aria-pressed="false" data-i18n="cat_civic">Historic &amp; Civic</button>
+          <button type="button" class="pill" data-cat="food" aria-pressed="false" data-i18n="cat_food">Food &amp; Basic Needs</button>
+          <button type="button" class="pill" data-cat="parks" aria-pressed="false" data-i18n="cat_parks">Parks &amp; Outdoor</button>
+          <button type="button" class="pill" data-cat="senior" aria-pressed="false" data-i18n="cat_senior">Senior &amp; Community</button>
+          <button type="button" class="pill" data-cat="education" aria-pressed="false" data-i18n="cat_edu">Library &amp; Culture</button>
+          <button type="button" class="pill" data-cat="animals" aria-pressed="false" data-i18n="cat_animals">Animal &amp; Facilities</button>
+        </div>
+      </div>
+
+      <!-- Rotation Queue Notice -->
+      <div class="rotation-strip">
+        <div class="rotation-strip-left">
+          <span class="badge badge-brick" data-i18n="rot_badge">FAIR ROTATION ENGINE</span>
+          <span id="rotation-summary-text" data-i18n="rot_summary">Next automatic assignment goes to the lowest-queue eligible provider that satisfies all participant restrictions.</span>
+        </div>
+        <div class="results-count" id="provider-count">Showing 8 of 8 providers</div>
+      </div>
+
+      <!-- Provider Cards Grid -->
+      <div id="provider-grid" class="provider-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- PANEL 2: PARTICIPANT INTAKE & ORIENTATION VIDEO -->
+    <section id="panel-intake" role="tabpanel" aria-labelledby="tab-intake" class="tab-panel" hidden>
+      <div class="panel-header">
+        <div>
+          <h2 data-i18n="p2_title">Participant Registration, Orientation &amp; Rotation Assignment</h2>
+          <p class="panel-desc" data-i18n="p2_desc">Complete referral intake, watch the mandatory bilingual orientation video, screen restrictions, and receive an immediate rotation assignment.</p>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- Left: Intake Form -->
+        <form id="intake-form" class="card form-card" novalidate>
+          <h3 class="card-title" data-i18n="intake_step1">Step 1: Referral &amp; Restriction Screening</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="part-name" data-i18n="lbl_part_name">Participant Full Name</label>
+              <input type="text" id="part-name" class="input-field" value="Jordan Ramirez" required>
+            </div>
+            <div class="form-group">
+              <label for="part-case" data-i18n="lbl_case_num">Court / Case / School ID</label>
+              <input type="text" id="part-case" class="input-field" value="CR-2027-0148" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="part-authority" data-i18n="lbl_authority">Referring Authority</label>
+              <select id="part-authority" class="select-field">
+                <option value="3rd Judicial District Circuit Court">3rd Judicial District Circuit Court (Evanston)</option>
+                <option value="Evanston Municipal Court">Evanston Municipal Court</option>
+                <option value="WY Dept. of Corrections — Probation & Parole">WY Dept. of Corrections — Probation &amp; Parole</option>
+                <option value="Uinta County School District #1">Uinta County School District #1</option>
+                <option value="Uinta County Youth Services / Caseworker">Uinta County Youth Services / Caseworker</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="part-hours" data-i18n="lbl_req_hours">Assigned Service Hours</label>
+              <input type="number" id="part-hours" class="input-field" min="2" max="200" value="24" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="part-deadline" data-i18n="lbl_deadline">Completion Deadline</label>
+              <input type="date" id="part-deadline" class="input-field" value="2027-06-15" required>
+            </div>
+            <div class="form-group">
+              <label for="part-phone" data-i18n="lbl_phone">Mobile Phone (SMS Reminders)</label>
+              <input type="tel" id="part-phone" class="input-field" value="(307) 555-0194">
+            </div>
+          </div>
+
+          <fieldset class="fieldset-box">
+            <legend data-i18n="lbl_restrictions">Restriction &amp; Placement Screening</legend>
+            <div class="checkbox-grid">
+              <label class="check-item">
+                <input type="checkbox" name="restriction" value="youth_safe">
+                <span data-i18n="chk_youth">Participant is Under 18 (Youth-approved site required)</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="restriction" value="no_minors_ok">
+                <span data-i18n="chk_nominors">Court restriction: No contact with minors (Adult-only site)</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="restriction" value="ada">
+                <span data-i18n="chk_ada">Requires ADA / light-duty accommodation</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="restriction" value="downtown_walk">
+                <span data-i18n="chk_walk">No vehicle — walking distance to Downtown Evanston</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="restriction" value="weekend">
+                <span data-i18n="chk_weekend">Available weekends only (work / school schedule)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-footer">
+            <button type="submit" id="btn-assign" class="btn btn-primary btn-full" disabled data-i18n="btn_complete_reg">Complete Orientation Video First to Unlock Assignment</button>
+          </div>
+        </form>
+
+        <!-- Right: Mandatory Orientation Video + Live Assignment Result -->
+        <div class="stack-col">
+          <div class="card orientation-card">
+            <div class="card-head-row">
+              <h3 class="card-title" data-i18n="intake_step2">Step 2: Mandatory Orientation Video</h3>
+              <span id="orientation-badge" class="badge badge-amber" data-i18n="badge_required">Required</span>
+            </div>
+            <div class="video-stage" id="video-stage">
+              <div class="video-overlay-top">
+                <span class="video-lang-tag" id="video-lang-tag">Audio &amp; Captions: English</span>
+                <span class="video-timer" id="video-timer">0:00 / 0:06 (Demo)</span>
+              </div>
+              <div class="video-center">
+                <div class="video-caption" id="video-caption" data-i18n="vid_ready">Press Play to complete the Evanston URA Community Service Orientation (safety, punctuality, supervisor sign-in &amp; verification).</div>
+                <button type="button" id="btn-play-video" class="btn btn-brick" data-i18n="btn_play_vid">Play Orientation Video</button>
+              </div>
+              <div class="video-progress-track" role="progressbar" aria-label="Orientation video progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="video-progressbar">
+                <div class="video-progress-fill" id="video-progress-fill"></div>
+              </div>
+            </div>
+            <div class="orientation-check" id="orientation-ack-box">
+              <label class="check-item">
+                <input type="checkbox" id="chk-orientation-ack" disabled>
+                <span data-i18n="vid_ack">I confirm I watched the full orientation video and understand site conduct, check-in, and hour verification rules.</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="assignment-result" class="card result-card" aria-live="polite">
+            <div class="result-placeholder" data-i18n="assign_placeholder">After watching the orientation video and submitting the referral, the fair-rotation engine will screen all providers against your restrictions and display the assigned host site here.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: SUPERVISOR HOUR VERIFICATION -->
+    <section id="panel-supervisor" role="tabpanel" aria-labelledby="tab-supervisor" class="tab-panel" hidden>
+      <div class="panel-header">
+        <div>
+          <h2 data-i18n="p3_title">Provider Supervisor Hour Logging &amp; Verification</h2>
+          <p class="panel-desc" data-i18n="p3_desc">Mobile-first workspace for site supervisors to log shifts, verify completed hours with one tap, and automatically notify referring authorities.</p>
+        </div>
+        <div class="supervisor-site-picker">
+          <label for="sup-site-filter" class="sr-only">Filter by provider site</label>
+          <select id="sup-site-filter" class="select-field">
+            <option value="all" data-i18n="sup_all_sites">All Provider Sites (Admin View)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="two-col-grid supervisor-grid">
+        <!-- Quick Log Shift Form -->
+        <form id="log-shift-form" class="card form-card">
+          <h3 class="card-title" data-i18n="sup_log_title">Log Completed Shift</h3>
+          <div class="form-group">
+            <label for="shift-participant" data-i18n="sup_lbl_part">Assigned Participant</label>
+            <select id="shift-participant" class="select-field"></select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="shift-date" data-i18n="sup_lbl_date">Shift Date</label>
+              <input type="date" id="shift-date" class="input-field" value="2027-04-14" required>
+            </div>
+            <div class="form-group">
+              <label for="shift-hours" data-i18n="sup_lbl_hours">Hours Worked</label>
+              <input type="number" id="shift-hours" class="input-field" min="0.5" max="12" step="0.5" value="4" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="shift-notes" data-i18n="sup_lbl_notes">Supervisor Task Notes</label>
+            <input type="text" id="shift-notes" class="input-field" placeholder="e.g., Downtown planter cleanup &amp; Roundhouse setup" value="Food pantry stocking &amp; donation sorting">
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" data-i18n="sup_btn_log">Log &amp; Verify Hours Immediately</button>
+        </form>
+
+        <!-- Pending & Recent Shift Verification Queue -->
+        <div class="card">
+          <div class="card-head-row">
+            <h3 class="card-title" data-i18n="sup_queue_title">Shift Verification Queue</h3>
+            <span class="badge badge-blue" id="pending-count-badge">2 Pending</span>
+          </div>
+          <div id="shift-list" class="shift-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: REFERRING AUTHORITIES & ALERTS -->
+    <section id="panel-authority" role="tabpanel" aria-labelledby="tab-authority" class="tab-panel" hidden>
+      <div class="panel-header">
+        <div>
+          <h2 data-i18n="p4_title">Referring Authority Progress Reports &amp; Automated Alerts</h2>
+          <p class="panel-desc" data-i18n="p4_desc">Real-time oversight for Uinta County courts, probation officers, caseworkers, and school administrators — zero phone tag or paper timesheets.</p>
+        </div>
+        <div class="authority-filter-wrap">
+          <label for="auth-filter" class="sr-only">Filter by referring authority</label>
+          <select id="auth-filter" class="select-field">
+            <option value="all" data-i18n="auth_all">All Referring Authorities</option>
+            <option value="3rd Judicial District Circuit Court">3rd Judicial District Circuit Court</option>
+            <option value="Evanston Municipal Court">Evanston Municipal Court</option>
+            <option value="WY Dept. of Corrections — Probation & Parole">WY Dept. of Corrections — Probation &amp; Parole</option>
+            <option value="Uinta County School District #1">Uinta County School District #1</option>
+            <option value="Uinta County Youth Services / Caseworker">Uinta County Youth Services / Caseworker</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Automated Alerts Strip -->
+      <div class="alerts-grid" id="alerts-grid"></div>
+
+      <!-- Progress Report Table -->
+      <div class="card table-card">
+        <div class="card-head-row">
+          <h3 class="card-title" data-i18n="auth_table_title">Participant Compliance Roster</h3>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-export-csv" data-i18n="btn_export_csv">Export CSV Report</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="th_part">Participant &amp; Case #</th>
+                <th scope="col" data-i18n="th_auth">Referring Authority</th>
+                <th scope="col" data-i18n="th_site">Assigned Provider</th>
+                <th scope="col" data-i18n="th_progress">Verified Hours</th>
+                <th scope="col" data-i18n="th_deadline">Deadline</th>
+                <th scope="col" data-i18n="th_status">Status &amp; Action</th>
+              </tr>
+            </thead>
+            <tbody id="authority-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 5: VERIFIABLE COMPLETION CERTIFICATE -->
+    <section id="panel-verify" role="tabpanel" aria-labelledby="tab-verify" class="tab-panel" hidden>
+      <div class="panel-header">
+        <div>
+          <h2 data-i18n="p5_title">Verifiable Completion Certificate &amp; Lookup</h2>
+          <p class="panel-desc" data-i18n="p5_desc">Courts, probation officers, and schools can verify any certificate instantly by entering its unique URA verification ID or scanning its QR code.</p>
+        </div>
+      </div>
+
+      <div class="verify-bar card">
+        <form id="verify-form" class="verify-form-inner">
+          <div class="search-wrap">
+            <label for="cert-code-input" class="sr-only">Certificate Verification ID</label>
+            <input type="text" id="cert-code-input" class="input-field" value="URA-2027-0419-EVN" placeholder="Enter Certificate ID (e.g., URA-2027-0419-EVN)">
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="btn_verify_id">Verify Certificate</button>
+          <button type="button" class="btn btn-outline" id="btn-print-cert" data-i18n="btn_print_cert">Print Certificate</button>
+        </form>
+        <div class="verify-samples" id="verify-samples"></div>
+      </div>
+
+      <div id="certificate-display" class="cert-frame" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- Submit / Update Provider Modal -->
+  <div id="provider-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title" data-i18n="modal_title">Submit or Update Community Service Provider</h2>
+        <button type="button" class="modal-close" id="close-provider-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="provider-modal-form" class="modal-body">
+        <p class="modal-note" data-i18n="modal_note">Uinta County nonprofits, civic departments, and approved organizations can request roster listing or update supervisor contacts and restriction profiles.</p>
+        <div class="form-group">
+          <label for="org-name" data-i18n="m_org_name">Organization Name</label>
+          <input type="text" id="org-name" class="input-field" placeholder="e.g., Uinta County Fairgrounds" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="org-cat" data-i18n="m_org_cat">Service Category</label>
+            <select id="org-cat" class="select-field">
+              <option value="civic">Historic &amp; Civic</option>
+              <option value="food">Food &amp; Basic Needs</option>
+              <option value="parks">Parks &amp; Outdoor</option>
+              <option value="senior">Senior &amp; Community</option>
+              <option value="education">Library &amp; Culture</option>
+              <option value="animals">Animal &amp; Facilities</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="org-slots" data-i18n="m_org_slots">Weekly Participant Capacity</label>
+            <input type="number" id="org-slots" class="input-field" min="1" max="30" value="4" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="org-addr" data-i18n="m_org_addr">Evanston / Uinta County Address</label>
+          <input type="text" id="org-addr" class="input-field" placeholder="e.g., 122 Bear River Dr, Evanston, WY 82930" required>
+        </div>
+        <div class="form-group">
+          <label for="org-tasks" data-i18n="m_org_tasks">Typical Service Tasks</label>
+          <input type="text" id="org-tasks" class="input-field" placeholder="e.g., Event setup, grounds upkeep, indoor sorting" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancel-provider-modal" data-i18n="btn_cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" data-i18n="btn_add_org">Add to Demo Roster</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-i18n="footer_ura">Evanston Urban Renewal Agency — Community Service Roster</strong>
+        <div class="footer-meta" data-i18n="footer_addr">1200 Main Street, Evanston, Wyoming 82930 &middot; Serving Uinta County Courts, Probation, Caseworkers &amp; Schools</div>
+      </div>
+      <div class="footer-right">
+        <div>Interactive Proposal Prototype by <strong>DynamicDuo LLC</strong> (Eagle Mountain, UT)</div>
+        <div class="footer-meta">WCAG 2.1 Level AA Verified &middot; Bilingual EN / ES &middot; Mobile-First Architecture</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
