@@ -104,6 +104,10 @@
           <span class="tab-num">5</span>
           <span data-i18n="tab_verify">Verify Certificate</span>
         </button>
+        <button type="button" role="tab" id="tab-grants" aria-controls="panel-grants" aria-selected="false" class="tab-btn" data-tab="grants">
+          <span class="tab-num">6</span>
+          <span data-i18n="tab_grants">Façade Grants &amp; Parcels</span>
+        </button>
       </div>
     </div>
   </nav>
@@ -162,6 +166,29 @@
       </div>
 
       <!-- Provider Cards Grid -->
+      <div class="ura-corridor-strip" aria-label="Evanston URA District Corridors">
+        <div class="corridor-card">
+          <span class="corridor-eyebrow">URA DISTRICT 1</span>
+          <strong>Historic Downtown Main Street</strong>
+          <p>900–1200 Main St storefronts, seasonal planters, Renewal Ball &amp; civic corridor.</p>
+        </div>
+        <div class="corridor-card">
+          <span class="corridor-eyebrow">URA DISTRICT 2</span>
+          <strong>Evanston Roundhouse &amp; Railyards</strong>
+          <p>1912 Union Pacific brick roundhouse, machine shop, plaza events &amp; adaptive reuse.</p>
+        </div>
+        <div class="corridor-card">
+          <span class="corridor-eyebrow">URA DISTRICT 3</span>
+          <strong>Bear River Greenway</strong>
+          <p>Bear River State Park &amp; paved riverfront trail sweeps, shelters &amp; gateway landscaping.</p>
+        </div>
+        <div class="corridor-card">
+          <span class="corridor-eyebrow">URA DISTRICT 4</span>
+          <strong>Depot Square &amp; Front Street</strong>
+          <p>Historic 1900 UP Depot, Uinta County Museum, Farmers Market &amp; pedestrian bridge.</p>
+        </div>
+      </div>
+
       <div id="provider-grid" class="provider-grid" aria-live="polite"></div>
     </section>
 
@@ -330,6 +357,7 @@
             <h3 class="card-title" data-i18n="sup_queue_title">Shift Verification Queue</h3>
             <span class="badge badge-blue" id="pending-count-badge">2 Pending</span>
           </div>
+          <div id="district-shift-summary" class="district-summary-row" aria-label="Verified hours by Evanston district"></div>
           <div id="shift-list" class="shift-list"></div>
         </div>
       </div>
@@ -405,6 +433,94 @@
 
       <div id="certificate-display" class="cert-frame" aria-live="polite"></div>
     </section>
+
+    <!-- PANEL 6: FAÇADE IMPROVEMENT GRANT & TIF INCENTIVE ESTIMATOR + REDEVELOPMENT PARCELS -->
+    <section id="panel-grants" role="tabpanel" aria-labelledby="tab-grants" class="tab-panel" hidden>
+      <div class="panel-header">
+        <div>
+          <h2 data-i18n="p6_title">Façade Improvement Grant, TIF Estimator &amp; Redevelopment Parcels</h2>
+          <p class="panel-desc" data-i18n="p6_desc">Estimate Evanston URA exterior façade reimbursements and TIF redevelopment incentives, and inspect active downtown, Roundhouse, Depot Square, and Bear River Greenway parcels. All figures are illustrative planning models.</p>
+        </div>
+        <span class="badge badge-brick" data-i18n="badge_illustrative">Illustrative URA Planning Data</span>
+      </div>
+
+      <div class="grants-layout">
+        <!-- Interactive Estimator -->
+        <div class="card estimator-card">
+          <div class="card-header-row">
+            <h3 data-i18n="est_title">Façade Improvement Grant &amp; TIF Incentive Estimator</h3>
+            <span class="badge badge-blue" id="est-selected-parcel-badge">Custom Project</span>
+          </div>
+
+          <div class="form-group">
+            <div class="slider-label-row">
+              <label for="est-cost-slider" data-i18n="est_cost_lbl">Estimated Eligible Project Cost</label>
+              <strong id="est-cost-display" class="est-cost-num">$65,000</strong>
+            </div>
+            <input type="range" id="est-cost-slider" class="range-slider" min="10000" max="500000" step="5000" value="65000" aria-label="Estimated Eligible Project Cost">
+            <div class="slider-ticks"><span>$10k</span><span>$125k</span><span>$250k</span><span>$375k</span><span>$500k</span></div>
+          </div>
+
+          <div class="form-group">
+            <label for="est-tier-select" data-i18n="est_tier_lbl">URA Match Tier / Incentive Program</label>
+            <select id="est-tier-select" class="select-field">
+              <option value="standard">Standard Main Street Façade Grant (50% match, up to $25,000)</option>
+              <option value="corner">Corner / Dual-Frontage Historic Storefront (60% match, up to $40,000)</option>
+              <option value="tif">Roundhouse &amp; Railyards Adaptive Reuse TIF Rebate (75% eligible exterior/public-realm, up to $150,000)</option>
+            </select>
+          </div>
+
+          <div class="est-toggles">
+            <label class="checkbox-row">
+              <input type="checkbox" id="est-historic-bonus" checked>
+              <span data-i18n="est_hist_bonus">Historic Preservation Bonus (+10% match for contributing Historic Downtown / 1912 Roundhouse structures meeting WY SHPO standards)</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="est-streetscape-bonus">
+              <span data-i18n="est_street_bonus">Bear River Greenway / ADA Streetscape Bonus (+$5,000 for accessible entryways, lighting, or trailhead frontage)</span>
+            </label>
+          </div>
+
+          <div class="est-results-grid" aria-live="polite">
+            <div class="est-kpi est-kpi-primary">
+              <span class="est-kpi-label" data-i18n="est_ura_reimb">Estimated URA Reimbursement</span>
+              <strong class="est-kpi-val" id="est-reimbursement">$30,000</strong>
+            </div>
+            <div class="est-kpi">
+              <span class="est-kpi-label" data-i18n="est_owner_match">Property Owner Match</span>
+              <strong class="est-kpi-val" id="est-owner-cost">$35,000</strong>
+            </div>
+            <div class="est-kpi">
+              <span class="est-kpi-label" data-i18n="est_eff_rate">Effective Incentive Rate</span>
+              <strong class="est-kpi-val" id="est-effective-pct">46.2%</strong>
+            </div>
+          </div>
+          <p class="est-cap-note" id="est-cap-note"></p>
+
+          <div class="est-checklist-box">
+            <h4 data-i18n="est_checklist_title">URA Application &amp; Reimbursement Checklist</h4>
+            <ul id="est-checklist" class="est-checklist"></ul>
+          </div>
+        </div>
+
+        <!-- Clickable Redevelopment Parcels -->
+        <div class="card parcels-card">
+          <div class="card-header-row">
+            <h3 data-i18n="parcels_title">Priority Redevelopment Parcels (Evanston, WY)</h3>
+            <span class="badge badge-green" id="parcel-count-badge">5 Active Sites</span>
+          </div>
+          <p class="panel-desc" data-i18n="parcels_desc">Click any parcel card to inspect zoning, URA district eligibility, infrastructure readiness, and load it directly into the Grant &amp; TIF Estimator.</p>
+          <div class="parcel-filter-pills" id="parcel-filter-pills" role="group" aria-label="Filter parcels by URA district">
+            <button type="button" class="pill active" data-district="all">All Districts</button>
+            <button type="button" class="pill" data-district="main">Historic Main St</button>
+            <button type="button" class="pill" data-district="roundhouse">Roundhouse</button>
+            <button type="button" class="pill" data-district="depot">Depot Square</button>
+            <button type="button" class="pill" data-district="greenway">Bear River Greenway</button>
+          </div>
+          <div id="parcel-grid" class="parcel-grid"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Submit / Update Provider Modal -->
@@ -466,6 +582,24 @@
       </div>
     </div>
   </footer>
+
+  <!-- Redevelopment Parcel Detail Modal -->
+  <div id="parcel-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="parcel-modal-title" hidden>
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-blue" id="parcel-modal-district">Historic Downtown Main Street</span>
+          <h2 id="parcel-modal-title">Parcel Detail</h2>
+        </div>
+        <button type="button" class="modal-close" id="close-parcel-modal" aria-label="Close parcel detail">&times;</button>
+      </div>
+      <div id="parcel-modal-body" class="modal-body"></div>
+      <div class="modal-footer-actions">
+        <button type="button" class="btn btn-outline" id="cancel-parcel-modal">Close</button>
+        <button type="button" class="btn btn-primary" id="btn-load-parcel-estimator">Load into Grant &amp; TIF Estimator</button>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>

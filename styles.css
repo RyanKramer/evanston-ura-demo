@@ -905,3 +905,329 @@ html, body {
   body { background: #FFFFFF; }
   .cert-frame { box-shadow: none; }
 }
+
+
+/* === Wave 3B Depth Upgrade: Corridors, Check-in, Grants Estimator & Parcels === */
+.ura-corridor-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.corridor-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--slate);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+}
+.corridor-card:nth-child(even) { border-top-color: var(--brick); }
+.corridor-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 3px;
+}
+.corridor-card strong {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.corridor-card p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+.evn-checkin-card {
+  margin-top: 18px;
+}
+.evn-checkin-card h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-head);
+  font-size: 16px;
+}
+.checkin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.checkin-item {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+}
+.checkin-item strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--slate-dark);
+  margin-bottom: 3px;
+}
+.checkin-item p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+.district-summary-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.district-stat-pill {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+.district-stat-pill .ds-name {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.district-stat-pill .ds-val {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--slate-dark);
+  margin-top: 2px;
+}
+.grants-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.card-header-row h3 {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 17px;
+}
+.slider-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+.est-cost-num {
+  font-family: var(--font-head);
+  font-size: 20px;
+  color: var(--slate-dark);
+}
+.range-slider {
+  width: 100%;
+  accent-color: var(--brick);
+  cursor: pointer;
+}
+.slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+.est-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 16px;
+  padding: 12px;
+  background: var(--surface-subtle);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.checkbox-row input { margin-top: 3px; flex-shrink: 0; }
+.est-results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.est-kpi {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+.est-kpi-primary {
+  background: var(--slate-tint);
+  border-color: var(--slate);
+}
+.est-kpi-label {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+.est-kpi-val {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 21px;
+  color: var(--ink);
+  margin-top: 4px;
+}
+.est-kpi-primary .est-kpi-val { color: var(--slate-dark); }
+.est-cap-note {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  color: var(--brick-dark);
+  font-weight: 500;
+}
+.est-checklist-box {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.est-checklist-box h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-family: var(--font-head);
+}
+.est-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.est-checklist li label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.parcel-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.parcel-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.parcel-item {
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--slate);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+  text-align: left;
+  width: 100%;
+  font: inherit;
+}
+.parcel-item:hover, .parcel-item:focus-visible {
+  border-color: var(--brick);
+  box-shadow: var(--shadow-md);
+  outline: none;
+}
+.parcel-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.parcel-item-name {
+  font-family: var(--font-head);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.parcel-item-meta {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+.parcel-item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.modal-card-wide { max-width: 640px; }
+.parcel-detail-dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin: 12px 0;
+  padding: 12px;
+  background: var(--surface-subtle);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+.parcel-detail-dl dt {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+.parcel-detail-dl dd {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.modal-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-subtle);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.cert-audit-trail {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-strong);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  text-align: left;
+}
+.cert-audit-trail strong {
+  display: block;
+  color: var(--ink);
+  font-size: 12.5px;
+}
+@media (max-width: 960px) {
+  .ura-corridor-strip, .district-summary-row, .grants-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grants-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .ura-corridor-strip, .checkin-grid, .district-summary-row, .est-results-grid, .parcel-detail-dl, .cert-audit-trail {
+    grid-template-columns: 1fr;
+  }
+}

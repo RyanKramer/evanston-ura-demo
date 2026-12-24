@@ -28,6 +28,22 @@
       tab_supervisor: "Supervisor Hour Log",
       tab_authority: "Referring Authorities & Alerts",
       tab_verify: "Verify Certificate",
+      tab_grants: "Façade Grants & Parcels",
+      checkin_title: "Evanston & Uinta County Site Check-In Guide",
+      p6_title: "Façade Improvement Grant, TIF Estimator & Redevelopment Parcels",
+      p6_desc: "Estimate Evanston URA exterior façade reimbursements and TIF redevelopment incentives, and inspect active downtown, Roundhouse, Depot Square, and Bear River Greenway parcels. All figures are illustrative planning models.",
+      badge_illustrative: "Illustrative URA Planning Data",
+      est_title: "Façade Improvement Grant & TIF Incentive Estimator",
+      est_cost_lbl: "Estimated Eligible Project Cost",
+      est_tier_lbl: "URA Match Tier / Incentive Program",
+      est_hist_bonus: "Historic Preservation Bonus (+10% match for contributing Historic Downtown / 1912 Roundhouse structures meeting WY SHPO standards)",
+      est_street_bonus: "Bear River Greenway / ADA Streetscape Bonus (+$5,000 for accessible entryways, lighting, or trailhead frontage)",
+      est_ura_reimb: "Estimated URA Reimbursement",
+      est_owner_match: "Property Owner Match",
+      est_eff_rate: "Effective Incentive Rate",
+      est_checklist_title: "URA Application & Reimbursement Checklist",
+      parcels_title: "Priority Redevelopment Parcels (Evanston, WY)",
+      parcels_desc: "Click any parcel card to inspect zoning, URA district eligibility, infrastructure readiness, and load it directly into the Grant & TIF Estimator.",
       p1_title: "Approved Community Service Providers & Rotation Queue",
       p1_desc: "Search approved Uinta County host organizations, filter by participant restriction accommodations, and see the live round-robin rotation order.",
       btn_print_roster: "Print Roster",
@@ -127,6 +143,22 @@
       tab_supervisor: "Horas (Supervisor)",
       tab_authority: "Autoridades y Alertas",
       tab_verify: "Verificar Certificado",
+      tab_grants: "Subvenciones y Parcelas",
+      checkin_title: "Guía de Registro en Sitios de Evanston y Condado de Uinta",
+      p6_title: "Subvenciones de Fachada, Estimador TIF y Parcelas de Reurbanización",
+      p6_desc: "Estime reembolsos de fachada de Evanston URA e incentivos TIF, e inspeccione parcelas en el Centro Histórico, Roundhouse, Depot Square y Bear River Greenway. Datos ilustrativos de planificación.",
+      badge_illustrative: "Datos Ilustrativos de URA",
+      est_title: "Estimador de Subvención de Fachada e Incentivo TIF",
+      est_cost_lbl: "Costo Elegible Estimado del Proyecto",
+      est_tier_lbl: "Nivel de Contrapartida URA / Programa TIF",
+      est_hist_bonus: "Bono de Preservación Histórica (+10% para edificios contribuyentes del Centro Histórico / Roundhouse 1912 según normas WY SHPO)",
+      est_street_bonus: "Bono Bear River Greenway / Accesibilidad ADA (+$5,000 para entradas accesibles, iluminación o frente peatonal)",
+      est_ura_reimb: "Reembolso Estimado de URA",
+      est_owner_match: "Aporte del Propietario",
+      est_eff_rate: "Tasa Efectiva de Incentivo",
+      est_checklist_title: "Lista de Requisitos y Reembolso URA",
+      parcels_title: "Parcelas Prioritarias de Reurbanización (Evanston, WY)",
+      parcels_desc: "Haga clic en cualquier parcela para revisar zonificación, elegibilidad URA/TIF y cargarla en el Estimador.",
       p1_title: "Proveedores Aprobados y Cola de Rotación",
       p1_desc: "Busque organizaciones aprobadas en el Condado de Uinta, filtre por restricciones del participante y consulte el orden de rotación justa.",
       btn_print_roster: "Imprimir Lista",
@@ -216,7 +248,9 @@
     { id: "uinta-library", name: "Uinta County Library — Evanston Main", category: "education", address: "701 Main Street, Evanston, WY 82930", tasks: "Book sorting, shelf straightening, book sale prep, light indoor custodial support", weeklyCapacity: 4, openSlots: 2, rotationCount: 3, tags: ["youth_safe", "ada", "downtown_walk"], supervisor: "Branch Operations Lead (Demo)" },
     { id: "uinta-senior", name: "Uinta Senior Citizens, Inc.", category: "senior", address: "1229 Uinta Street, Evanston, WY 82930", tasks: "Dining room setup, kitchen dishwashing, Meals-on-Wheels staging, light indoor cleaning", weeklyCapacity: 5, openSlots: 3, rotationCount: 4, tags: ["youth_safe", "ada", "no_minors_ok"], supervisor: "Center Director (Demo)" },
     { id: "evanston-parks", name: "Evanston Parks & Recreation District", category: "parks", address: "275 Saddle Ridge Road, Evanston, WY 82930", tasks: "Athletic field prep, park grounds maintenance, recreation center equipment setup", weeklyCapacity: 8, openSlots: 5, rotationCount: 4, tags: ["youth_safe", "weekend"], supervisor: "Parks Maintenance Lead (Demo)" },
-    { id: "uinta-museum", name: "Uinta County Museum & Depot Square", category: "education", address: "1020 Front Street, Evanston, WY 82930", tasks: "Archive box organization, exhibit prep, walkway sweeping, visitor brochure assembly", weeklyCapacity: 4, openSlots: 2, rotationCount: 5, tags: ["youth_safe", "ada", "downtown_walk", "weekend"], supervisor: "Museum Coordinator (Demo)" }
+    { id: "uinta-museum", name: "Uinta County Museum & Depot Square", category: "education", address: "1020 Front Street, Evanston, WY 82930", tasks: "Archive box organization, exhibit prep, walkway sweeping, visitor brochure assembly", weeklyCapacity: 4, openSlots: 2, rotationCount: 5, tags: ["youth_safe", "ada", "downtown_walk", "weekend"], supervisor: "Museum Coordinator (Demo)" },
+    { id: "greenway-corridor", name: "Bear River Greenway Trail Corridor", category: "parks", address: "122 Bear River Drive, Evanston, WY 82930", tasks: "Paved riverfront trail sweep, wayfinding kiosk cleaning, pollinator bed mulching, bridge handrail upkeep", weeklyCapacity: 8, openSlots: 5, rotationCount: 2, tags: ["youth_safe", "no_minors_ok", "weekend"], supervisor: "Greenway Trail Lead (Demo)" },
+    { id: "depot-market", name: "Depot Square Civic Plaza & Farmers Market", category: "civic", address: "1000 Front Street, Evanston, WY 82930", tasks: "Market canopy setup, pedestrian bridge signage, Depot Square seating layout, event recycling stations", weeklyCapacity: 6, openSlots: 4, rotationCount: 3, tags: ["youth_safe", "ada", "downtown_walk", "weekend"], supervisor: "Depot Square Events Coord. (Demo)" }
   ];
 
   const participants = [
@@ -224,13 +258,18 @@
     { id: "P-102", name: "Marcus Bennett", caseNum: "MC-2027-0311", authority: "Evanston Municipal Court", providerId: "roundhouse", requiredHours: 16, verifiedHours: 12, deadline: "2027-04-28", orientationDone: true, certId: null, completedDate: null },
     { id: "P-103", name: "Devon Halvorsen", caseNum: "PR-2027-0192", authority: "WY Dept. of Corrections — Probation & Parole", providerId: "bear-river", requiredHours: 40, verifiedHours: 14, deadline: "2027-04-21", orientationDone: true, certId: null, completedDate: null, alertFlag: "deadline" },
     { id: "P-104", name: "Sofia Delgado", caseNum: "UCSD1-2027-047", authority: "Uinta County School District #1", providerId: "uinta-library", requiredHours: 12, verifiedHours: 12, deadline: "2027-05-05", orientationDone: true, certId: "URA-2027-0422-UIN", completedDate: "2027-04-14" },
-    { id: "P-105", name: "Caleb Thornton", caseNum: "YS-2027-0063", authority: "Uinta County Youth Services / Caseworker", providerId: "ura-main", requiredHours: 15, verifiedHours: 6, deadline: "2027-05-18", orientationDone: true, certId: null, completedDate: null }
+    { id: "P-105", name: "Caleb Thornton", caseNum: "YS-2027-0063", authority: "Uinta County Youth Services / Caseworker", providerId: "ura-main", requiredHours: 15, verifiedHours: 6, deadline: "2027-05-18", orientationDone: true, certId: null, completedDate: null },
+    { id: "P-106", name: "Hannah Lindholm", caseNum: "MC-2027-0289", authority: "Evanston Municipal Court", providerId: "roundhouse", requiredHours: 16, verifiedHours: 16, deadline: "2027-04-25", orientationDone: true, certId: "URA-2027-0431-RRH", completedDate: "2027-04-15" },
+    { id: "P-107", name: "Tomasz Kowalski", caseNum: "CR-2027-0118", authority: "3rd Judicial District Circuit Court", providerId: "greenway-corridor", requiredHours: 24, verifiedHours: 10, deadline: "2027-05-12", orientationDone: true, certId: null, completedDate: null }
   ];
 
   const shifts = [
     { id: "SH-1", participantId: "P-102", providerId: "roundhouse", date: "2027-04-13", hours: 4, notes: "Railyards plaza cleanup & event chair stacking", verified: false },
     { id: "SH-2", participantId: "P-105", providerId: "ura-main", date: "2027-04-14", hours: 3, notes: "Main Street planter prep and banner staging", verified: false },
-    { id: "SH-3", participantId: "P-101", providerId: "lords-storehouse", date: "2027-04-12", hours: 4, notes: "Final shift — pantry box assembly & floor sweep", verified: true }
+    { id: "SH-3", participantId: "P-101", providerId: "lords-storehouse", date: "2027-04-12", hours: 4, notes: "Final shift — pantry box assembly & floor sweep", verified: true },
+    { id: "SH-4", participantId: "P-107", providerId: "greenway-corridor", date: "2027-04-14", hours: 4, notes: "Bear River Greenway paved trail sweep & kiosk wash", verified: false },
+    { id: "SH-5", participantId: "P-106", providerId: "roundhouse", date: "2027-04-15", hours: 4, notes: "1912 Roundhouse machine shop exhibition teardown", verified: true },
+    { id: "SH-6", participantId: "P-105", providerId: "depot-market", date: "2027-04-15", hours: 3, notes: "Depot Square pedestrian bridge banner & market staging", verified: true }
   ];
 
   const tagLabels = {
@@ -574,6 +613,288 @@
     renderSupervisorPanel();
     announce('New provider added to demo roster.');
   });
+
+
+  // === Wave 3B Depth Upgrade: District Summaries, Façade Grant & TIF Estimator, Redevelopment Parcels ===
+  var activeParcelDistrict = 'all';
+  var currentModalParcel = null;
+
+  var parcels = [
+    {
+      id: 'parcel-main-936',
+      districtKey: 'main',
+      districtLabel: 'Historic Downtown Main Street',
+      name: '936–944 Main Street Historic Storefront Block',
+      address: '936 Main Street, Evanston, WY 82930',
+      acreage: '0.34 acres (7,400 sq ft two-story brick)',
+      zoning: 'CBD — Central Business District (Historic Overlay)',
+      status: 'URA Façade & Upper-Story Rehabilitation Eligible',
+      defaultCost: 85000,
+      defaultTier: 'corner',
+      historicEligible: true,
+      streetscapeEligible: true,
+      utilities: 'Municipal water/sewer active, 1 Gbps fiber at curb, rear alley loading',
+      landmarks: '2 blocks from Evanston URA Office (1200 Main St) & Uinta County Library',
+      summary: 'Contributing 1890s masonry commercial storefronts with vacant second-story residential bays ideal for ground-floor retail + workforce lofts.'
+    },
+    {
+      id: 'parcel-roundhouse-east',
+      districtKey: 'roundhouse',
+      districtLabel: 'Evanston Roundhouse & Railyards',
+      name: 'Roundhouse Machine Shop East Adaptive Reuse Pad',
+      address: '1500 Main Street (East Pad), Evanston, WY 82930',
+      acreage: '2.80 acres (pad-ready civic & artisan hub)',
+      zoning: 'MU-R — Mixed-Use Railyards Redevelopment',
+      status: 'TIF Increment & Adaptive Reuse Priority',
+      defaultCost: 260000,
+      defaultTier: 'tif',
+      historicEligible: true,
+      streetscapeEligible: true,
+      utilities: 'Stubbed municipal water/sewer, 3-phase power, shared brick plaza parking',
+      landmarks: 'Adjacent to the 1912 Union Pacific Roundhouse & Turntable Plaza',
+      summary: 'Flagship URA railyards infill parcel positioned for a brewpub, regional artisan market, or light-manufacturing makerspace.'
+    },
+    {
+      id: 'parcel-depot-1020',
+      districtKey: 'depot',
+      districtLabel: 'Depot Square & Front Street',
+      name: 'Depot Square 1020 Front Street Market Corner',
+      address: '1020 Front Street, Evanston, WY 82930',
+      acreage: '0.62 acres (corner hospitality & pavilion site)',
+      zoning: 'CBD — Depot Square Civic Subdistrict',
+      status: 'URA Façade + Streetscape Bonus Eligible',
+      defaultCost: 115000,
+      defaultTier: 'corner',
+      historicEligible: true,
+      streetscapeEligible: true,
+      utilities: 'All city utilities on site, direct Depot Square pedestrian bridge access',
+      landmarks: 'Steps from the 1900 UP Depot, Uinta County Museum & Farmers Market',
+      summary: 'High-visibility Front Street corner anchoring downtown foot traffic between Main Street and the Railyards.'
+    },
+    {
+      id: 'parcel-greenway-gateway',
+      districtKey: 'greenway',
+      districtLabel: 'Bear River Greenway',
+      name: 'Bear River Greenway Riverfront Gateway Parcel',
+      address: '615 Bear River Drive, Evanston, WY 82930',
+      acreage: '1.45 acres (trailhead commercial & recreation)',
+      zoning: 'CR — Commercial Recreation / Greenway Overlay',
+      status: 'Greenway Streetscape & TIF Infrastructure Eligible',
+      defaultCost: 165000,
+      defaultTier: 'tif',
+      historicEligible: false,
+      streetscapeEligible: true,
+      utilities: 'Water/sewer at Bear River Dr, paved trailhead connection to State Park',
+      landmarks: 'Direct frontage on Bear River Greenway & Bear River State Park entrance',
+      summary: 'Gateway parcel suited for an outdoor outfitter, bike/kayak rental, and trailhead café serving I-80 travelers and local families.'
+    },
+    {
+      id: 'parcel-10th-main',
+      districtKey: 'main',
+      districtLabel: 'Historic Downtown Main Street',
+      name: '10th & Main Historic Corner Bank & Courtyard',
+      address: '1001 Main Street, Evanston, WY 82930',
+      acreage: '0.41 acres (corner masonry + pocket courtyard)',
+      zoning: 'CBD — Central Business District',
+      status: 'Standard & Corner Façade Grant Eligible',
+      defaultCost: 55000,
+      defaultTier: 'standard',
+      historicEligible: true,
+      streetscapeEligible: false,
+      utilities: 'Full downtown municipal utilities, angled Main Street customer parking',
+      landmarks: 'Center of Historic Downtown Main Street retail corridor',
+      summary: 'Classic corner commercial building needing masonry repointing, historic transom window restoration, and ADA entrance upgrade.'
+    }
+  ];
+
+  function renderDistrictSummaries() {
+    var districtHours = {
+      'Historic Main St': 0,
+      'Roundhouse & Railyards': 0,
+      'Bear River Greenway': 0,
+      'Depot Square': 0
+    };
+    participants.forEach(function (p) {
+      if (p.providerId === 'ura-main' || p.providerId === 'lords-storehouse' || p.providerId === 'uinta-library') districtHours['Historic Main St'] += p.verifiedHours;
+      else if (p.providerId === 'roundhouse') districtHours['Roundhouse & Railyards'] += p.verifiedHours;
+      else if (p.providerId === 'bear-river' || p.providerId === 'greenway-corridor' || p.providerId === 'evanston-parks') districtHours['Bear River Greenway'] += p.verifiedHours;
+      else districtHours['Depot Square'] += p.verifiedHours;
+    });
+    var html = Object.keys(districtHours).map(function (k) {
+      return '<div class="district-stat-pill"><span class="ds-name">' + k + '</span><span class="ds-val">' + districtHours[k] + ' hrs</span></div>';
+    }).join('');
+    var s1 = document.getElementById('district-shift-summary');
+    var s2 = document.getElementById('authority-district-bar');
+    if (s1) s1.innerHTML = html;
+    if (s2) s2.innerHTML = html;
+  }
+
+  function fmtCurrency(n) {
+    return String.fromCharCode(36) + Math.round(n).toLocaleString('en-US');
+  }
+
+  function updateGrantEstimator() {
+    var slider = document.getElementById('est-cost-slider');
+    if (!slider) return;
+    var cost = Number(slider.value) || 65000;
+    var tier = document.getElementById('est-tier-select').value;
+    var histBonus = document.getElementById('est-historic-bonus').checked;
+    var streetBonus = document.getElementById('est-streetscape-bonus').checked;
+
+    var baseRate = tier === 'standard' ? 0.50 : (tier === 'corner' ? 0.60 : 0.75);
+    var baseCap = tier === 'standard' ? 25000 : (tier === 'corner' ? 40000 : 150000);
+    var effectiveRate = baseRate + (histBonus ? 0.10 : 0);
+    var cap = baseCap + (histBonus ? (tier === 'tif' ? 20000 : 5000) : 0);
+    var rawGrant = cost * effectiveRate;
+    var cappedGrant = Math.min(rawGrant, cap);
+    var streetAdd = streetBonus ? 5000 : 0;
+    var totalReimb = Math.min(cost * 0.85, cappedGrant + streetAdd);
+    var ownerMatch = Math.max(0, cost - totalReimb);
+    var effPct = cost > 0 ? ((totalReimb / cost) * 100).toFixed(1) : '0.0';
+
+    document.getElementById('est-cost-display').textContent = fmtCurrency(cost);
+    document.getElementById('est-reimbursement').textContent = fmtCurrency(totalReimb);
+    document.getElementById('est-owner-cost').textContent = fmtCurrency(ownerMatch);
+    document.getElementById('est-effective-pct').textContent = effPct + '%';
+
+    var capNote = document.getElementById('est-cap-note');
+    if (rawGrant > cap) {
+      capNote.textContent = currentLang === 'en'
+        ? 'Program cap applied (' + fmtCurrency(cap) + ' max for selected tier' + (streetBonus ? ' + $5,000 Greenway/ADA bonus' : '') + '). Illustrative URA estimate only.'
+        : 'Tope del programa aplicado (' + fmtCurrency(cap) + ' máx. para el nivel seleccionado). Estimación ilustrativa de URA.';
+    } else {
+      capNote.textContent = currentLang === 'en'
+        ? 'Within selected URA match ceiling (' + Math.round(effectiveRate * 100) + '% match rate' + (streetBonus ? ' + $5,000 Greenway/ADA bonus' : '') + '). Subject to URA Board review.'
+        : 'Dentro del límite de contrapartida URA (' + Math.round(effectiveRate * 100) + '%). Sujeto a aprobación de la Junta URA.';
+    }
+
+    var checklistItems = [
+      currentLang === 'en' ? 'Pre-application walk-through with Evanston URA Director (1200 Main St)' : 'Recorrido previo con la Dirección de Evanston URA (1200 Main St)',
+      currentLang === 'en' ? 'Two itemized Wyoming-licensed contractor bids & exterior elevation drawings' : 'Dos presupuestos detallados de contratistas con licencia en Wyoming y planos de fachada',
+      currentLang === 'en' ? 'Property owner written consent & current Uinta County tax standing verification' : 'Consentimiento escrito del propietario y verificación fiscal del Condado de Uinta'
+    ];
+    if (histBonus) {
+      checklistItems.push(currentLang === 'en'
+        ? 'Historic Preservation Packet: Secretary of the Interior Standards & WY SHPO masonry/window review'
+        : 'Paquete de Preservación Histórica: revisión de mampostería y ventanas según WY SHPO');
+    }
+    if (streetBonus) {
+      checklistItems.push(currentLang === 'en'
+        ? 'ADA Entry / Bear River Greenway Streetscape Spec Sheet (lighting, signage, ramp grades)'
+        : 'Especificación ADA / Bear River Greenway (iluminación, señalización y accesibilidad)');
+    }
+    if (tier === 'tif') {
+      checklistItems.push(currentLang === 'en'
+        ? 'TIF Pro Forma & Increment Schedule for Evanston URA Board + City Council Resolution'
+        : 'Pro forma TIF y cronograma para resolución de la Junta URA y Concejo Municipal');
+    }
+    checklistItems.push(currentLang === 'en'
+      ? 'Paid invoices & final URA inspection prior to reimbursement disbursement'
+      : 'Facturas pagadas e inspección final de URA antes del desembolso');
+
+    document.getElementById('est-checklist').innerHTML = checklistItems.map(function (item, idx) {
+      return '<li><label><input type="checkbox" ' + (idx === 0 ? 'checked' : '') + '><span>' + item + '</span></label></li>';
+    }).join('');
+  }
+
+  function renderParcels() {
+    var grid = document.getElementById('parcel-grid');
+    if (!grid) return;
+    var filtered = parcels.filter(function (p) {
+      return activeParcelDistrict === 'all' || p.districtKey === activeParcelDistrict;
+    });
+    var badge = document.getElementById('parcel-count-badge');
+    if (badge) badge.textContent = filtered.length + (currentLang === 'en' ? ' Active Sites' : ' Sitios Activos');
+    grid.innerHTML = filtered.map(function (p) {
+      return '<button type="button" class="parcel-item" data-parcel-id="' + p.id + '">' +
+        '<div class="parcel-item-top"><span class="parcel-item-name">' + p.name + '</span><span class="badge badge-blue">' + p.districtLabel + '</span></div>' +
+        '<div class="parcel-item-meta">' + p.address + ' · ' + p.acreage + '</div>' +
+        '<div class="parcel-item-tags"><span class="tag">' + p.zoning.split('—')[0].trim() + '</span><span class="tag">' + p.status + '</span><span class="tag">Est. ' + fmtCurrency(p.defaultCost) + '</span></div>' +
+      '</button>';
+    }).join('');
+  }
+
+  function openParcelModal(parcelId) {
+    var p = parcels.find(function (x) { return x.id === parcelId; });
+    if (!p) return;
+    currentModalParcel = p;
+    document.getElementById('parcel-modal-district').textContent = p.districtLabel;
+    document.getElementById('parcel-modal-title').textContent = p.name;
+    document.getElementById('parcel-modal-body').innerHTML =
+      '<p class="modal-note">' + p.summary + ' <strong>(Illustrative URA redevelopment profile)</strong></p>' +
+      '<dl class="parcel-detail-dl">' +
+        '<div><dt>Address</dt><dd>' + p.address + '</dd></div>' +
+        '<div><dt>Site Size</dt><dd>' + p.acreage + '</dd></div>' +
+        '<div><dt>Zoning</dt><dd>' + p.zoning + '</dd></div>' +
+        '<div><dt>Incentive Eligibility</dt><dd>' + p.status + '</dd></div>' +
+        '<div><dt>Infrastructure &amp; Utilities</dt><dd>' + p.utilities + '</dd></div>' +
+        '<div><dt>Nearby Evanston Landmarks</dt><dd>' + p.landmarks + '</dd></div>' +
+      '</dl>';
+    document.getElementById('parcel-modal').hidden = false;
+  }
+
+  function closeParcelModal() {
+    var m = document.getElementById('parcel-modal');
+    if (m) m.hidden = true;
+  }
+
+  // Wire Estimator & Parcel listeners
+  var estSlider = document.getElementById('est-cost-slider');
+  if (estSlider) {
+    estSlider.addEventListener('input', updateGrantEstimator);
+    document.getElementById('est-tier-select').addEventListener('change', updateGrantEstimator);
+    document.getElementById('est-historic-bonus').addEventListener('change', updateGrantEstimator);
+    document.getElementById('est-streetscape-bonus').addEventListener('change', updateGrantEstimator);
+  }
+  var pFilter = document.getElementById('parcel-filter-pills');
+  if (pFilter) {
+    pFilter.addEventListener('click', function (e) {
+      var btn = e.target.closest('.pill');
+      if (!btn) return;
+      activeParcelDistrict = btn.dataset.district;
+      pFilter.querySelectorAll('.pill').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      renderParcels();
+    });
+  }
+  var pGrid = document.getElementById('parcel-grid');
+  if (pGrid) {
+    pGrid.addEventListener('click', function (e) {
+      var card = e.target.closest('.parcel-item');
+      if (!card) return;
+      openParcelModal(card.dataset.parcelId);
+    });
+  }
+  var closePM = document.getElementById('close-parcel-modal');
+  if (closePM) closePM.addEventListener('click', closeParcelModal);
+  var cancelPM = document.getElementById('cancel-parcel-modal');
+  if (cancelPM) cancelPM.addEventListener('click', closeParcelModal);
+  var loadPM = document.getElementById('btn-load-parcel-estimator');
+  if (loadPM) {
+    loadPM.addEventListener('click', function () {
+      if (!currentModalParcel) return;
+      document.getElementById('est-cost-slider').value = String(currentModalParcel.defaultCost);
+      document.getElementById('est-tier-select').value = currentModalParcel.defaultTier;
+      document.getElementById('est-historic-bonus').checked = currentModalParcel.historicEligible;
+      document.getElementById('est-streetscape-bonus').checked = currentModalParcel.streetscapeEligible;
+      document.getElementById('est-selected-parcel-badge').textContent = currentModalParcel.districtLabel;
+      updateGrantEstimator();
+      closeParcelModal();
+      announce('Loaded ' + currentModalParcel.name + ' into the Façade Grant & TIF Estimator.');
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    var pm = document.getElementById('parcel-modal');
+    if (e.key === 'Escape' && pm && !pm.hidden) closeParcelModal();
+  });
+
+  // Hook renderDistrictSummaries + estimator + parcels into applyLanguage
+  var _origApplyLang = applyLanguage;
+  applyLanguage = function (lang) {
+    _origApplyLang(lang);
+    renderDistrictSummaries();
+    updateGrantEstimator();
+    renderParcels();
+  };
 
   applyLanguage('en');
 })();
