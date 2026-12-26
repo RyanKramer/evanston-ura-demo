@@ -44,12 +44,26 @@
           <div class="brand-sub" data-i18n="brand_sub">Evanston Urban Renewal Agency &middot; 1200 Main Street, Evanston, WY</div>
         </div>
       </div>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer"><span aria-hidden="true" class="menu-toggle-bars"></span> <span data-i18n="menu">Menu</span></button>
       <div class="header-actions">
         <button type="button" class="btn btn-outline btn-sm" id="open-provider-modal" data-i18n="btn_submit_org">+ Submit / Update Provider</button>
         <button type="button" class="btn btn-primary btn-sm" id="jump-register" data-i18n="btn_new_ref">Register Participant</button>
       </div>
     </div>
   </header>
+
+  <!-- Mobile navigation drawer -->
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" hidden>
+    <ul class="mobile-drawer-list">
+      <li><button type="button" class="drawer-link" data-goto-tab="providers"><span class="tab-num">1</span> <span data-i18n="tab_providers">Approved Providers &amp; Rotation</span></button></li>
+      <li><button type="button" class="drawer-link" data-goto-tab="intake"><span class="tab-num">2</span> <span data-i18n="tab_intake">Participant Intake &amp; Orientation</span></button></li>
+      <li><button type="button" class="drawer-link" data-goto-tab="supervisor"><span class="tab-num">3</span> <span data-i18n="tab_supervisor">Supervisor Hour Log</span></button></li>
+      <li><button type="button" class="drawer-link" data-goto-tab="authority"><span class="tab-num">4</span> <span data-i18n="tab_authority">Referring Authorities &amp; Alerts</span></button></li>
+      <li><button type="button" class="drawer-link" data-goto-tab="verify"><span class="tab-num">5</span> <span data-i18n="tab_verify">Verify Certificate</span></button></li>
+      <li><button type="button" class="drawer-link" data-goto-tab="grants"><span class="tab-num">6</span> <span data-i18n="tab_grants">Fa&ccedil;ade Grants &amp; Parcels</span></button></li>
+    </ul>
+    <div class="mobile-drawer-actions" id="mobile-drawer-actions"></div>
+  </nav>
 
   <!-- Hero Summary Strip -->
   <section class="hero-strip" aria-labelledby="hero-heading">

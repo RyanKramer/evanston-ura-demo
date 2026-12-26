@@ -897,4 +897,42 @@
   };
 
   applyLanguage('en');
+
+  // Mobile polish: Menu drawer with workflow links and header actions
+  (function () {
+    var toggle = document.getElementById('menu-toggle');
+    var drawer = document.getElementById('mobile-drawer');
+    var actions = document.querySelector('.header-actions');
+    var slot = document.getElementById('mobile-drawer-actions');
+    var headerInner = document.querySelector('.header-inner');
+    if (!toggle || !drawer || !actions || !slot) return;
+    function setOpen(open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      drawer.hidden = !open;
+      drawer.classList.toggle('open', open);
+    }
+    toggle.addEventListener('click', function () { setOpen(toggle.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !drawer.hidden) { setOpen(false); toggle.focus(); }
+    });
+    drawer.querySelectorAll('[data-goto-tab]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        switchTab(btn.dataset.gotoTab);
+        setOpen(false);
+        var panel = document.getElementById('panel-' + btn.dataset.gotoTab);
+        if (panel) { panel.setAttribute('tabindex', '-1'); panel.focus({ preventScroll: true }); panel.scrollIntoView({ block: 'start' }); }
+      });
+    });
+    slot.addEventListener('click', function (e) { if (e.target.closest('button')) setOpen(false); });
+    var mq = window.matchMedia('(max-width: 760px)');
+    function place() {
+      if (mq.matches) { if (actions.parentNode !== slot) slot.appendChild(actions); }
+      else {
+        if (actions.parentNode !== headerInner) headerInner.appendChild(actions);
+        setOpen(false);
+      }
+    }
+    place();
+    if (mq.addEventListener) mq.addEventListener('change', place); else if (mq.addListener) mq.addListener(place);
+  })();
 })();

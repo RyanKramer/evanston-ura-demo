@@ -1231,3 +1231,37 @@ html, body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Mobile polish: single-row header with Menu drawer, compact prototype bar, wrapped workflow tabs */
+.menu-toggle { display: none; }
+.mobile-drawer { display: none; }
+@media (max-width: 760px) {
+  .site-header { position: relative; }
+  .header-inner { flex-wrap: nowrap; gap: 10px; }
+  .header-inner .brand { min-width: 0; flex: 1 1 auto; }
+  .brand-title { font-size: 16px; }
+  .brand-sub { font-size: 12px; }
+  .menu-toggle { display: inline-flex; align-items: center; gap: 6px; flex: none; margin-left: auto; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1.5px solid #1E4E79; background: #1E4E79; color: #fff; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .menu-toggle-bars { display: inline-block; width: 14px; height: 2px; background: currentColor; box-shadow: 0 -4px 0 currentColor, 0 4px 0 currentColor; margin: 4px 0; }
+  .header-inner > .header-actions { display: none; }
+  .mobile-drawer.open { display: block; background: #fff; border-bottom: 1px solid #D6DEE6; box-shadow: 0 10px 24px rgba(15,37,55,.12); padding: 8px 16px 14px; }
+  .mobile-drawer-list { list-style: none; margin: 0; padding: 0; }
+  .drawer-link { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid #E6ECF1; padding: 11px 4px; font: inherit; font-weight: 600; color: #1B2A36; cursor: pointer; min-height: 44px; }
+  .mobile-drawer-actions .header-actions { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin-top: 12px; }
+  .mobile-drawer-actions .header-actions .btn { width: 100%; justify-content: center; }
+  .proto-banner-inner { flex-wrap: nowrap; gap: 8px; }
+  .proto-banner-text { flex-wrap: nowrap; min-width: 0; flex: 1 1 auto; }
+  .proto-banner-text > span:not(.proto-pill) { min-width: 0; font-size: 12px; line-height: 1.3; }
+  .proto-pill { flex: none; }
+  .lang-switch { flex: none; }
+  .tab-list { flex-wrap: wrap; overflow-x: visible; gap: 4px; }
+  .tab-btn { white-space: normal; text-align: left; flex: 1 1 calc(50% - 4px); font-size: 12.5px; padding: 8px 8px; }
+}
+@media (max-width: 760px) {
+  .proto-pill { display: none; }
+}
+@media (max-width: 359px) {
+  .brand-title { font-size: 15px; }
+  .brand-sub { font-size: 11.5px; }
+  .header-inner .brand { gap: 8px; }
+}
