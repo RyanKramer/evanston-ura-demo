@@ -733,3 +733,24 @@ input[type="text"], input[type="date"], input[type="number"], input[type="tel"],
   .form-row, .locked-grid { grid-template-columns: 1fr; }
   .cert-frame { padding: 16px; }
 }
+
+
+/* Quality-bar polish: clean single-row mobile header & accessible form errors */
+@media (max-width: 720px) {
+  .site-header { padding: 0.6rem 0; }
+  .header-inner { flex-wrap: nowrap; gap: 0.5rem; align-items: center; }
+  .brand { min-width: 0; gap: 0.55rem; }
+  .brand-sub { display: none; }
+  .brand-title { font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .header-actions { flex-shrink: 0; gap: 0.35rem; }
+  .header-actions .btn { padding: 0.42rem 0.6rem; font-size: 0.75rem; white-space: nowrap; }
+  .header-actions .btn:first-child { display: none; }
+}
+.form-error-summary {
+  background: #FEF2F2; border: 2px solid #991B1B; color: #7F1D1D;
+  border-radius: 6px; padding: 0.85rem 1rem; margin-bottom: 1rem; font-size: 0.9rem;
+}
+.form-error-summary ul { margin: 0.4rem 0 0 1.2rem; padding: 0; }
+.form-error-summary a { color: #7F1D1D; font-weight: 600; }
+[aria-invalid="true"] { border-color: #B91C1C !important; box-shadow: 0 0 0 2px rgba(185,28,28,0.18); }
+.field-error-msg { color: #991B1B; font-size: 0.82rem; font-weight: 600; margin-top: 0.25rem; display: block; }
